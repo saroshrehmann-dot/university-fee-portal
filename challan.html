@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Print Challan | UniFee</title>
+    <style>
+        body { font-family: 'Courier New', Courier, monospace; padding: 20px; }
+        .challan-container {
+            border: 2px solid #000;
+            width: 700px;
+            margin: auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .copy { width: 45%; border-right: 1px dashed #000; padding-right: 10px; }
+        .copy:last-child { border-right: none; padding-left: 10px; }
+        h2 { text-align: center; font-size: 16px; text-decoration: underline; }
+        .row { margin-bottom: 10px; border-bottom: 1px dotted #ccc; }
+        .btn-print { margin-top: 20px; display: block; width: 200px; margin-left: auto; margin-right: auto; }
+        @media print { .btn-print { display: none; } }
+    </style>
+</head>
+<body>
+
+<div class="challan-container" id="printableArea">
+    <div class="copy">
+        <h2>STUDENT COPY</h2>
+        <div class="row"><strong>Challan No:</strong> <span id="c_id"></span></div>
+        <div class="row"><strong>Student:</strong> <span id="c_name"></span></div>
+        <div class="row"><strong>Department:</strong> <span id="c_dept"></span></div>
+        <div class="row"><strong>Fee Type:</strong> <span id="c_fees"></span></div>
+        <div class="row"><strong>Amount:</strong> Rs. <span id="c_amount"></span></div>
+        <div class="row"><strong>Due Date:</strong> <span id="c_date"></span></div>
+        <p style="font-size: 10px; margin-top: 30px;">Signature: ________________</p>
+    </div>
+
+    <div class="copy">
+        <h2>BANK COPY</h2>
+        <div class="row"><strong>Challan No:</strong> <span id="b_id"></span></div>
+        <div class="row"><strong>Student:</strong> <span id="b_name"></span></div>
+        <div class="row"><strong>Department:</strong> <span id="b_dept"></span></div>
+        <div class="row"><strong>Fee Type:</strong> <span id="b_fees"></span></div>
+        <div class="row"><strong>Amount:</strong> Rs. <span id="b_amount"></span></div>
+        <div class="row"><strong>Due Date:</strong> <span id="b_date"></span></div>
+        <p style="font-size: 10px; margin-top: 30px;">Bank Stamp: ________________</p>
+    </div>
+</div>
+
+<button class="btn-print" onclick="window.print()">Print Challan</button>
+
+<script>
+    async function loadChallan() {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        
+        const res = await fetch(`/api/challans/${id}`);
+        const data = await res.json();
+
+        // Fill Student Copy
+        document.getElementById('c_id').innerText = data.challan_id;
+        document.getElementById('c_name').innerText = data.student_name;
+        document.getElementById('c_dept').innerText = data.department;
+        document.getElementById('c_fees').innerText = data.fee_type;
+        document.getElementById('c_amount').innerText = data.amount;
+        document.getElementById('c_date').innerText = new Date(data.due_date).toDateString();
+
+        // Fill Bank Copy
+        document.getElementById('b_id').innerText = data.challan_id;
+        document.getElementById('b_name').innerText = data.student_name;
+        document.getElementById('b_dept').innerText = data.department;
+        document.getElementById('b_fees').innerText = data.fee_type;
+        document.getElementById('b_amount').innerText = data.amount;
+        document.getElementById('b_date').innerText = new Date(data.due_date).toDateString();
+    }
+    loadChallan();
+</script>
+</body>
+</html>

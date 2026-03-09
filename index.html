@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | UniFee System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">UniFee System</div>
+        <ul>
+            <li><a href="index.html" class="active">Student Dashboard</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Student Dashboard</h1>
+            <p>Welcome to the University Fee Portal. Select an option below to manage your fees.</p>
+        </header>
+
+        <main class="dashboard-grid">
+            <section class="card">
+                <h3>1. Generate Fee Challan</h3>
+                <p>Fill in your details to generate a printable fee challan automatically.</p>
+                
+                <form id="challanForm">
+                    <div class="input-group">
+                        <label for="sName">Full Name</label>
+                        <input type="text" id="sName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="sDept">Department</label>
+                        <input type="text" id="sDept" placeholder="e.g. Software Engineering" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Fee Category (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="feeType" value="Tuition"> Tuition Fee</label>
+                            <label><input type="checkbox" name="feeType" value="Lab"> Lab Fee</label>
+                            <label><input type="checkbox" name="feeType" value="Library"> Library Fee</label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="sAmount">Amount (PKR)</label>
+                        <input type="number" id="sAmount" placeholder="Enter amount" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="sDate">Due Date</label>
+                        <input type="date" id="sDate" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Generate and Print</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h3>2. Submit Payment Details</h3>
+                <p>Upload your proof of payment (Bank Receipt) for verification.</p>
+                
+                <form id="paymentForm">
+                    <div class="input-group">
+                        <label for="pay_challan_id">Challan ID</label>
+                        <input type="number" id="pay_challan_id" placeholder="Enter your Challan ID" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ref_no">Reference Number</label>
+                        <input type="text" id="ref_no" placeholder="Bank Transaction ID" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="receipt">Upload Receipt (PDF or Image)</label>
+                        <input type="file" id="receipt" accept="image/*,.pdf" required>
+                    </div>
+
+                    <button type="submit" class="btn-secondary">Submit Proof</button>
+                </form>
+            </section>
+
+            <section class="card full-width">
+                <h3>3. View Payment Status</h3>
+                <div class="search-box">
+                    <input type="number" id="check_id" placeholder="Enter Challan ID to check status">
+                    <button onclick="checkStatus()" class="btn-small">Check Status</button>
+                </div>
+                <div id="statusResult" class="status-display">
+                    </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
